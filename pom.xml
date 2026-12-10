@@ -4,7 +4,7 @@
 
     <groupId>org.reactome.release.verifier</groupId>
     <artifactId>verifier-lib</artifactId>
-    <version>1.0.0</version>
+    <version>1.0.1-SNAPSHOT</version>
 
     <name>Verifier Library</name>
     <description>A library for providing common methods in verifying the successful run of release code</description>
