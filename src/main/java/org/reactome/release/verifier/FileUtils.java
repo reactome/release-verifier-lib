@@ -4,6 +4,7 @@ import org.apache.commons.compress.archivers.tar.TarArchiveEntry;
 import org.apache.commons.compress.archivers.tar.TarArchiveInputStream;
 import org.apache.commons.compress.compressors.gzip.GzipCompressorInputStream;
 import software.amazon.awssdk.core.sync.ResponseTransformer;
+import software.amazon.awssdk.http.urlconnection.UrlConnectionHttpClient;
 import software.amazon.awssdk.regions.Region;
 import software.amazon.awssdk.services.s3.S3Client;
 import software.amazon.awssdk.services.s3.model.*;
@@ -123,6 +124,7 @@ public class FileUtils {
     public static void downloadFolderFromS3(String bucketName, String folderKey) {
         S3Client s3 = S3Client.builder()
             .region(Region.US_EAST_1)
+            .httpClientBuilder(UrlConnectionHttpClient.builder())
             .build();
 
         ListObjectsV2Request listRequest = ListObjectsV2Request.builder()
@@ -170,7 +172,10 @@ public class FileUtils {
      * @throws S3Exception Thrown if problem accessing S3 files
      */
     public static void downloadFileFromS3(String bucketName, String fileKey) throws S3Exception {
-        S3Client s3 = S3Client.builder().region(Region.US_EAST_1).build();
+        S3Client s3 = S3Client.builder()
+            .region(Region.US_EAST_1)
+            .httpClientBuilder(UrlConnectionHttpClient.builder())
+            .build();
 
         Path fileKeyPath = Paths.get(fileKey);
         s3.getObject(
